@@ -346,8 +346,18 @@
 
             if (currentReservation.For == 1 && currentStudent is not null)
             {
-                currentStudent.Balance += refund;
-            }
+                decimal currentBalance = 0m;
+
+                if (!string.IsNullOrWhiteSpace(currentStudent.Balance))
+                {
+                    var normalized = currentStudent.Balance.Trim().Replace(',', '.');
+                    decimal.TryParse(normalized, NumberStyles.Any, CultureInfo.InvariantCulture, out currentBalance);
+                }
+
+            var newBalance = Math.Truncate(currentBalance + refund);
+            currentStudent.Balance = newBalance.ToString("0", CultureInfo.InvariantCulture);
+}
+
 
             await Db.SaveChangesAsync();
             await transaction.CommitAsync();
