@@ -189,6 +189,17 @@
                                    class="form-control" @bind="price" />
                         </div>
                         <div class="col-12">
+                            <label class="form-label d-block">Быстрый расчёт занятий по периоду</label>
+                            <div class="d-flex flex-wrap gap-1">
+                                <button type="button" class="btn btn-outline-info btn-sm" @onclick="() => SetLessonsByDays(7)">Неделя</button>
+                                <button type="button" class="btn btn-outline-info btn-sm" @onclick="() => SetLessonsByDays(30)">Месяц</button>
+                                <button type="button" class="btn btn-outline-info btn-sm" @onclick="() => SetLessonsByDays(90)">3 месяца</button>
+                                <button type="button" class="btn btn-outline-info btn-sm" @onclick="() => SetLessonsByDays(180)">6 месяцев</button>
+                                <button type="button" class="btn btn-outline-info btn-sm" @onclick="() => SetLessonsByDays(365)">Год</button>
+                            </div>
+                        </div>
+
+                        <div class="col-12">
                             <label class="form-label d-block">Дни недели</label>
                             <div class="d-flex flex-wrap gap-3">
                                 @foreach (var day in WeekdayOptions)
@@ -388,8 +399,8 @@
     private uint selectedTeacherId;
     private TimeOnly? timeOfDay;
     private DateTime startDate = DateTime.Today;
-    private int lessonCount = 1;
-    private int price;
+    private int lessonCount = 12;
+    private int price=30;
     private string studentSearch = string.Empty;
 
     private Dictionary<uint, int> currentGroupMemberCounts = [];
@@ -1040,6 +1051,14 @@
             isDeletingGroup = false;
         }
     }
+    private void SetLessonsByDays(int days)
+    {
+        if (selectedWeekdays.Count > 0)
+        {
+            lessonCount = (int)Math.Floor((days / 7.0) * selectedWeekdays.Count);
+            if (lessonCount < 1) lessonCount = 1;
+        }
+    }
 
     private void ResetForm()
     {
@@ -1047,8 +1066,8 @@
         selectedTeacherId = 0;
         timeOfDay = null;
         startDate = DateTime.Today;
-        lessonCount = 1;
-        price = 0;
+        lessonCount = 12;
+        price = 30;
         selectedWeekdays.Clear();
         selectedStudentIds.Clear();
         studentSearch = string.Empty;
